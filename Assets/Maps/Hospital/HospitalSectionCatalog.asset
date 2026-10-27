@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c54fb771642c6d3839202e808a6a5369, type: 3}
+  m_Name: HospitalSectionCatalog
+  m_EditorClassIdentifier: 
+  glueScenePath: Assets/Maps/Hospital/HospitalMap.unity
+  templateScenePath: Assets/Maps/Hospital/Sections/Section_Template.unity
+  sections:
+  - id: Floor1
+    owner: unassigned
+    sectionScenePath: Assets/Maps/Hospital/Sections/Floor1.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/Floor1.prefab
+    alreadyInGlueScene: 1
+    glueParentOffset: {x: 0, y: 0, z: 0}
+    loadAdditivelyOnGlue: 0
+  - id: Floor2
+    owner: unassigned
+    sectionScenePath: Assets/Maps/Hospital/Sections/Floor2.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/Floor2.prefab
+    alreadyInGlueScene: 1
+    glueParentOffset: {x: 0, y: 0, z: 0}
+    loadAdditivelyOnGlue: 0
+  - id: Basement
+    owner: unassigned
+    sectionScenePath: Assets/Maps/Hospital/Sections/Basement.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/Basement.prefab
+    alreadyInGlueScene: 1
+    glueParentOffset: {x: -604.8175, y: -3.7320926, z: -1572.826}
+    loadAdditivelyOnGlue: 0
+  - id: Archive
+    owner: unassigned
+    sectionScenePath: Assets/Maps/Hospital/Sections/Archive.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/Archive.prefab
+    alreadyInGlueScene: 1
+    glueParentOffset: {x: -610.3804, y: -1.9690378, z: -1580.0068}
+    loadAdditivelyOnGlue: 0

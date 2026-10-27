@@ -1,79 +1,106 @@
 # Hospital map — how several people work on one building
 
-The playable hospital lives in **one** scene:
+Playable glue (do not edit YAML to place props):
 
 `Assets/Maps/Hospital/HospitalMap.unity`
 
-Do not place map geometry in `Assets/Scenes/SampleScene.unity` (Unity’s sample lighting scene) or in vendor demos such as `Abandoned_Asylum/Show.unity`. Those files will keep getting overwritten by packages and by other work.
+Each floor/wing is a **prefab** plus an **owner scene**. Edit those. The glue scene instances the prefabs; changing `Floor1.prefab` does not rewrite `HospitalMap.unity`.
 
-## Hierarchy
+Do not place map geometry in `Assets/Scenes/SampleScene.unity` or vendor demos (`Abandoned_Asylum/Show.unity`, pack demo scenes).
+
+## Hierarchy (glue)
 
 ```
 Hospital
   Lighting/
   Floors/
-    Floor1/     → instance of Prefabs/Floor1.prefab
-    Floor2/     → instance of Prefabs/Floor2.prefab
-    Basement/   → instance of Prefabs/Basement.prefab
-  Archive/      → instance of Prefabs/Archive.prefab
-                 (renamed from Section_Pending)
+    Floor1/     → Prefabs/Floor1.prefab
+    Floor2/     → Prefabs/Floor2.prefab
+    Basement/   → Prefabs/Basement.prefab
+  Archive/      → Prefabs/Archive.prefab
 ```
 
-Edit **your floor prefab**, not a dump of loose objects in the shared scene. Prefab instances stay nested in `HospitalMap`. Further wings should be new prefabs under `Hospital/`, not a second competing scene.
+## Owner files (edit these)
+
+| Owner scene | Prefab | In glue already? |
+|-------------|--------|------------------|
+| `Sections/Floor1.unity` | `Prefabs/Floor1.prefab` | yes |
+| `Sections/Floor2.unity` | `Prefabs/Floor2.prefab` | yes |
+| `Sections/Basement.unity` | `Prefabs/Basement.prefab` | yes |
+| `Sections/Archive.unity` | `Prefabs/Archive.prefab` | yes |
+| `Sections/Section_Template.unity` | (empty) | no — duplicate for a new wing |
+
+Catalog: `Assets/Maps/Hospital/HospitalSectionCatalog.asset`.
+
+### Editor menus (`Deadlock.Map.Editor`)
+
+**Deadlock → Hospital Map**
+
+- **Open Glue Scene (HospitalMap)** — playable view. Do not dump new rooms here.
+- **Open Section / Floor1** (etc.) — your scene only. Prefab-apply when done.
+- **Load Extra Sections Additive** — opens glue, then `EditorSceneManager.OpenScene(..., Additive)` for catalog rows with `loadAdditivelyOnGlue` and **not** `alreadyInGlueScene` (avoids duplicating Floor1–Archive).
+- **Create Section From Template** — copies `Section_Template.unity`, appends a catalog row (`alreadyInGlueScene = false`, `loadAdditivelyOnGlue = true`). New geometry lives in that scene/prefab; glue YAML stays untouched.
+- **Rebuild Owner Scenes From Prefabs** — regenerates `Sections/*.unity` from prefabs. Does not write `HospitalMap.unity`.
+
+Runtime extras: `Deadlock.Map.HospitalSectionLoader` + catalog. Do **not** add it to HospitalMap for floors already in glue. Use it on a bootstrap object, or rely on the editor additive menu. Play-mode additive scenes must be listed in File → Build Settings.
+
+Play / editor API:
+
+```csharp
+EditorSceneManager.OpenScene("Assets/Maps/Hospital/HospitalMap.unity", OpenSceneMode.Single);
+EditorSceneManager.OpenScene("Assets/Maps/Hospital/Sections/Section_New.unity", OpenSceneMode.Additive);
+
+SceneManager.LoadScene("Assets/Maps/Hospital/Sections/Section_New.unity", LoadSceneMode.Additive);
+```
 
 ## Naming
 
 | What | Name |
 |------|------|
-| Playable scene | `HospitalMap.unity` |
-| Floor / wing prefab | `Floor1`, `Floor2`, `Basement`, later `Archive` / `WingName` |
-| Authoring snapshots | `Source_Floors12.unity`, `Source_Basement.unity`, `Source_Archive.unity` (read-only history) |
-| Original floors scene from git | `Assets/больница.unity` |
+| Glue scene | `HospitalMap.unity` (locked merge) |
+| Owner scene | `Sections/<Id>.unity` |
+| Floor / wing prefab | `Floor1`, `Floor2`, `Basement`, `Archive`, later `WingName` |
+| Authoring snapshots | `Source_*.unity` (read-only history) |
 
-Use ASCII folder names under `Assets/Maps/`. Cyrillic scene names are easy to lose in tools and diffs.
+ASCII names under `Assets/Maps/`.
 
-## Git
+## Git / how merge works
 
-- One person, one prefab (or one additive scene) per branch. Merge prefabs; avoid merging two dirty copies of `HospitalMap.unity` unless you have Unity’s YAML merge tool configured (this repo already sets `merge=unityyamlmerge` on `.unity` / `.prefab` in `.gitattributes`).
-- **Do not hand-merge unrelated scene YAML.** If two people edited `SampleScene` or the same `.unity` file, pick one scene as the winner and re-instance prefabs instead of stitching YAML.
-- Large meshes/textures already go through **Git LFS** (`filter=lfs` on `.fbx`, `.png`, …). Keep using LFS for new archive meshes; do not commit 100+ MB binaries as regular git objects.
-- Pull before you prefab-apply. Nested prefabs make “I overwrote your floor” the default Git conflict — talk before force-pushing map branches.
+- **One owner per prefab and its section scene.** Two people on `Floor1.prefab` will conflict; two people on Floor1 vs Basement will not.
+- **Do not commit edits to `HospitalMap.unity`** for furniture. `.gitattributes` sets `merge=ours` on that file and on `Source_*.unity`, so glue wins if someone merges a dirty copy. Add a new wing via catalog + additive scene instead.
+- Other `*.unity` / `*.prefab` request `merge=unityyamlmerge`. Point Git at Unity’s tool once per machine (Linux path on this PC):
+
+```
+git config merge.unityyamlmerge.name "Unity YAML merge"
+git config merge.unityyamlmerge.driver "'/home/algoapi/Unity/Hub/Editor/6000.4.7f1/Editor/Data/Tools/UnityYAMLMerge' merge -p %O %A %B %L %P"
+```
+
+- **Do not hand-merge unrelated scene YAML.** If two people touched the same glue scene, keep ours and re-instance from prefabs.
+- LFS: `*.fbx`, `*.png`, `*.tga`, `*.psd` already use `filter=lfs`. New archive meshes go through LFS.
+- Keep map PRs and gameplay PRs on different files when you can. Code lives in asmdefs — see `Docs/code-collab.md`.
+
+## Assemblies
+
+| Assembly | Folder |
+|----------|--------|
+| `Deadlock.Gameplay.Runtime` | `Assets/Code/Gameplay/` |
+| `Deadlock.Map.Runtime` | `Assets/Code/Map/` |
+| `Deadlock.Map.Editor` | `Assets/Code/Map/Editor/` |
 
 ## Archive (integrated 2026-10-27)
 
-Unpacked from `~/MyProjects/dead_lock/SampleScene_map_transfer` (do **not** copy that folder’s `Assets/Scenes/SampleScene.unity` over the project sample scene).
+Unpacked from `~/MyProjects/dead_lock/SampleScene_map_transfer` (do **not** copy that folder’s SampleScene over the project sample).
 
-- Map work: `Source_Archive.unity` (copy of the archive SampleScene; ~496 instances, mostly `Map1stFloor`, plus `пол` / `потолок`, surgery props, `Tower_A`).
-- Unique pack: `Assets/Mesh/` (ruined tower FBX/prefabs/materials). Abandoned Asylum GUIDs already matched; that library was not overwritten.
-- Prefab: `Prefabs/Archive.prefab` instanced at `Hospital/Archive`.
-
-`Hospital/Archive` parent offset:
-
-`(-610.38, -1.97, -1580.01)`
-
-That matches **all-child world centroids** to Floor1 (`(-607.25, 0.36, -1583.60)`). Archive was authored near the origin (`пол` / tiles around XZ 0). Window barriers sit near Y = 0 with Floor1 walls; the `пол` group is ~1.6 m below the VNB floor plates. Footprints were not authored together. Tweak the `Archive` parent only.
-
-Do not invent extra rooms. The zip/`SampleScene_map_transfer` unpack folder is a transfer kit, not a second Unity project root — leave it out of git.
+- `Source_Archive.unity`, `Prefabs/Archive.prefab` at `Hospital/Archive`
+- `Assets/Mesh/` tower pack (LFS)
+- Archive parent offset: `(-610.38, -1.97, -1580.01)` (centroids vs Floor1)
 
 ## Alignment used for Basement (2026-10-27)
 
-Floors 1–2 were authored around world `(-607, 0..3, -1584)`.
-Basement was authored around `(-2, 0.7, -11)`.
+`Hospital/Floors/Basement` parent: `(-604.82, -3.73, -1572.83)`
 
-`Hospital/Floors/Basement` parent offset applied:
-
-`(-604.82, -3.73, -1572.83)`
-
-That matches **centroids** (XZ) and drops the basement by about one 3 m storey (`Y = -3` minus basement centroid Y). Footprints were **not** authored together; stairs may not meet. Tweak the `Basement` parent only — do not bake a new offset into every child.
-
-Floor split: objects with world `Y < 1.5` → Floor1, else Floor2.
-
-## Opening the map
-
-Open `Assets/Maps/Hospital/HospitalMap.unity` in the Editor. Leave `SampleScene` as the URP sample. Keep `MCP_Test_Cube` (and any other MCP probes) out of `HospitalMap`.
+Floor split at authoring time: world `Y < 1.5` → Floor1, else Floor2.
 
 ## Materials / URP
 
-This project uses **URP**. Built-in `Standard` shaders render magenta. Asylum `.mat` files were replaced with the URP versions from `SampleScene_map_transfer` (same GUIDs, textures unchanged). VNB Home Set palettes were upgraded with Unity’s Built-in→URP material upgrader. `Map1stFloor.fbx` is remapped to `Map1stFloor.mat` / `MapFrame.mat` so archive floor tiles use albedo maps instead of empty FBX stubs.
-
-If new pack materials come in pink: convert to `Universal Render Pipeline/Lit` (or copy the archive `.mat` with the matching `.meta` GUID). Do not leave `Standard` on map prefabs.
+URP project. Built-in `Standard` is magenta. Asylum mats came from the archive as URP Lit (same GUIDs). VNB palettes were upgraded to URP Lit. `Map1stFloor.fbx` remaps to `Map1stFloor.mat` / `MapFrame.mat`.
