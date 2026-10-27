@@ -15,10 +15,11 @@ Hospital
     Floor1/     → instance of Prefabs/Floor1.prefab
     Floor2/     → instance of Prefabs/Floor2.prefab
     Basement/   → instance of Prefabs/Basement.prefab
-  Section_Pending/   empty — drop the future archive section here
+  Archive/      → instance of Prefabs/Archive.prefab
+                 (renamed from Section_Pending)
 ```
 
-Edit **your floor prefab**, not a dump of loose objects in the shared scene. Prefab instances stay nested in `HospitalMap`, so a later archive unpacks as another child (`Section_Pending` or a new `Floors/WingX` prefab), not as a second competing scene.
+Edit **your floor prefab**, not a dump of loose objects in the shared scene. Prefab instances stay nested in `HospitalMap`. Further wings should be new prefabs under `Hospital/`, not a second competing scene.
 
 ## Naming
 
@@ -26,7 +27,7 @@ Edit **your floor prefab**, not a dump of loose objects in the shared scene. Pre
 |------|------|
 | Playable scene | `HospitalMap.unity` |
 | Floor / wing prefab | `Floor1`, `Floor2`, `Basement`, later `Archive` / `WingName` |
-| Authoring snapshots | `Source_Floors12.unity`, `Source_Basement.unity` (read-only history) |
+| Authoring snapshots | `Source_Floors12.unity`, `Source_Basement.unity`, `Source_Archive.unity` (read-only history) |
 | Original floors scene from git | `Assets/больница.unity` |
 
 Use ASCII folder names under `Assets/Maps/`. Cyrillic scene names are easy to lose in tools and diffs.
@@ -38,16 +39,21 @@ Use ASCII folder names under `Assets/Maps/`. Cyrillic scene names are easy to lo
 - Large meshes/textures already go through **Git LFS** (`filter=lfs` on `.fbx`, `.png`, …). Keep using LFS for new archive meshes; do not commit 100+ MB binaries as regular git objects.
 - Pull before you prefab-apply. Nested prefabs make “I overwrote your floor” the default Git conflict — talk before force-pushing map branches.
 
-## Adding the future archive
+## Archive (integrated 2026-10-27)
 
-The archive files are **not in the repo yet**. When they arrive:
+Unpacked from `~/MyProjects/dead_lock/SampleScene_map_transfer` (do **not** copy that folder’s `Assets/Scenes/SampleScene.unity` over the project sample scene).
 
-1. Import the archive under `Assets/Maps/Hospital/Archive/` (or a pack folder the archive already uses).
-2. Make **one prefab** for that section (`Prefabs/Archive.prefab` or `Prefabs/WingName.prefab`).
-3. Instance it under `Hospital/Section_Pending` (rename the parent when the section has a real name).
-4. Align with a parent transform. Record the offset in this file. Do not invent missing rooms.
+- Map work: `Source_Archive.unity` (copy of the archive SampleScene; ~496 instances, mostly `Map1stFloor`, plus `пол` / `потолок`, surgery props, `Tower_A`).
+- Unique pack: `Assets/Mesh/` (ruined tower FBX/prefabs/materials). Abandoned Asylum GUIDs already matched; that library was not overwritten.
+- Prefab: `Prefabs/Archive.prefab` instanced at `Hospital/Archive`.
 
-Do not wait for the archive to “finish” the other floors. Empty `Section_Pending` is intentional.
+`Hospital/Archive` parent offset:
+
+`(-610.38, -1.97, -1580.01)`
+
+That matches **all-child world centroids** to Floor1 (`(-607.25, 0.36, -1583.60)`). Archive was authored near the origin (`пол` / tiles around XZ 0). Window barriers sit near Y = 0 with Floor1 walls; the `пол` group is ~1.6 m below the VNB floor plates. Footprints were not authored together. Tweak the `Archive` parent only.
+
+Do not invent extra rooms. The zip/`SampleScene_map_transfer` unpack folder is a transfer kit, not a second Unity project root — leave it out of git.
 
 ## Alignment used for Basement (2026-10-27)
 
