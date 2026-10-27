@@ -105,3 +105,14 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local leftovers — keep on disk, never push (hospital map lives in Assets/Maps/)
+.cursor/
+.vscode/
+/Assets/Plugins/
+/Assets/Plugins.meta
+/SampleScene_map_transfer/
+/SampleScene_map_transfer.zip
+/Dead_lock_ключ_от_выхода.md
+/dead_lock.slnx
+/ProjectSettings/Packages/
