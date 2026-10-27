@@ -38,3 +38,9 @@ Never commit map work into `Assets/Scenes/SampleScene.unity`. Do not hand-merge 
 Keep map-prefab PRs and gameplay PRs on different files when you can.
 
 Menus, additive load, and catalog flags: `Docs/hospital-map-workflow.md`.
+
+## Unity MCP (IvanMurzak)
+
+The project pulls `com.ivanmurzak.unity.mcp` **1.5.0** (plus animation / inputsystem / navigation / probuilder extras) from **OpenUPM**. `Packages/manifest.json` already has the scoped registry `https://package.openupm.com` for `com.ivanmurzak` and `extensions.unity`. After clone, let Unity resolve packages; first import needs network to OpenUPM.
+
+Do **not** commit `.cursor/mcp.json`, MCP server tokens, or `Assets/Plugins/` NuGet dlls. Each machine configures Cursor MCP locally.
