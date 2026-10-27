@@ -1,0 +1,16 @@
+{
+    "name": "Deadlock.Gameplay.Runtime",
+    "rootNamespace": "Deadlock.Gameplay",
+    "references": [
+        "Deadlock.Map.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
