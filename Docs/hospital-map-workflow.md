@@ -71,3 +71,9 @@ Floor split: objects with world `Y < 1.5` → Floor1, else Floor2.
 ## Opening the map
 
 Open `Assets/Maps/Hospital/HospitalMap.unity` in the Editor. Leave `SampleScene` as the URP sample. Keep `MCP_Test_Cube` (and any other MCP probes) out of `HospitalMap`.
+
+## Materials / URP
+
+This project uses **URP**. Built-in `Standard` shaders render magenta. Asylum `.mat` files were replaced with the URP versions from `SampleScene_map_transfer` (same GUIDs, textures unchanged). VNB Home Set palettes were upgraded with Unity’s Built-in→URP material upgrader. `Map1stFloor.fbx` is remapped to `Map1stFloor.mat` / `MapFrame.mat` so archive floor tiles use albedo maps instead of empty FBX stubs.
+
+If new pack materials come in pink: convert to `Universal Render Pipeline/Lit` (or copy the archive `.mat` with the matching `.meta` GUID). Do not leave `Standard` on map prefabs.
