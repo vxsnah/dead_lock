@@ -169,3 +169,11 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Hospital glue + authoring snapshots: do not three-way-merge. Owners edit
+# Prefabs/ and Sections/*.unity. Configure UnityYAMLMerge for other YAML:
+#   git config merge.unityyamlmerge.driver "'<Editor>/Data/Tools/UnityYAMLMerge' merge -p %O %A %B %L %P"
+Assets/Maps/Hospital/HospitalMap.unity          merge=ours
+Assets/Maps/Hospital/Source_Floors12.unity      merge=ours
+Assets/Maps/Hospital/Source_Basement.unity      merge=ours
+Assets/Maps/Hospital/Source_Archive.unity       merge=ours
