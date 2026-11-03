@@ -29,6 +29,9 @@ namespace Deadlock.Map.Editor
         [MenuItem(Menu + "Open Section/Archive", false, 23)]
         public static void OpenArchive() => OpenSectionById("Archive");
 
+        [MenuItem(Menu + "Open Section/ToiletKitchen", false, 24)]
+        public static void OpenToiletKitchen() => OpenSectionById("ToiletKitchen");
+
         [MenuItem(Menu + "Load Extra Sections Additive", false, 40)]
         public static void LoadExtrasAdditive()
         {
@@ -145,6 +148,7 @@ namespace Deadlock.Map.Editor
                 Entry("Floor2", "Assets/Maps/Hospital/Prefabs/Floor2.prefab", Vector3.zero, true),
                 Entry("Basement", "Assets/Maps/Hospital/Prefabs/Basement.prefab", new Vector3(-604.8175f, -3.7320926f, -1572.826f), true),
                 Entry("Archive", "Assets/Maps/Hospital/Prefabs/Archive.prefab", new Vector3(-610.3804f, -1.9690378f, -1580.0068f), true),
+                Entry("ToiletKitchen", "Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab", Vector3.zero, true),
             };
         }
 
