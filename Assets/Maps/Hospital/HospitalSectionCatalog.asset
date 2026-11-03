@@ -43,3 +43,10 @@ MonoBehaviour:
     alreadyInGlueScene: 1
     glueParentOffset: {x: -610.3804, y: -1.9690378, z: -1580.0068}
     loadAdditivelyOnGlue: 0
+  - id: ToiletKitchen
+    owner: unassigned
+    sectionScenePath: Assets/Maps/Hospital/Sections/ToiletKitchen.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab
+    alreadyInGlueScene: 1
+    glueParentOffset: {x: 0, y: 0, z: 0}
+    loadAdditivelyOnGlue: 0

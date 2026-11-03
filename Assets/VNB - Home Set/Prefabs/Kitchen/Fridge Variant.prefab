@@ -11,11 +11,11 @@ PrefabInstance:
     - target: {fileID: 1674850009103630442, guid: 5ab5ff0b8ef0b004c9ed7bf057eec855, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: f57b444f75b60a54f956b89ffb08433d, type: 2}
+      objectReference: {fileID: 2100000, guid: 179937d86ffe4ffb15970c54ed16529b, type: 2}
     - target: {fileID: 1935339202916727774, guid: 5ab5ff0b8ef0b004c9ed7bf057eec855, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: f57b444f75b60a54f956b89ffb08433d, type: 2}
+      objectReference: {fileID: 2100000, guid: 179937d86ffe4ffb15970c54ed16529b, type: 2}
     - target: {fileID: 2196752893192274825, guid: 5ab5ff0b8ef0b004c9ed7bf057eec855, type: 3}
       propertyPath: m_Name
       value: Fridge Variant
@@ -67,7 +67,7 @@ PrefabInstance:
     - target: {fileID: 8483054004519868155, guid: 5ab5ff0b8ef0b004c9ed7bf057eec855, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: f57b444f75b60a54f956b89ffb08433d, type: 2}
+      objectReference: {fileID: 2100000, guid: 179937d86ffe4ffb15970c54ed16529b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
