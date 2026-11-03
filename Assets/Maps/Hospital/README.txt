@@ -1,7 +1,7 @@
 HospitalMap.unity is the glue / playable hospital scene. Do not dump new rooms into it or into SampleScene.
 
 Edit owner files instead:
-  Prefabs/Floor1, Floor2, Basement, Archive
+  Prefabs/Floor1, Floor2, Basement, Archive, ToiletKitchen
   Sections/<same name>.unity
   Deadlock → Hospital Map menus
   HospitalSectionCatalog.asset

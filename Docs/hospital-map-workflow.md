@@ -23,7 +23,7 @@
 
 Аналогия: префаб — чертёж шкафа. В `HospitalMap` стоит шкаф по этому чертежу. Вы правите чертёж (`Floor1.prefab`), а не каждый шкаф по отдельности в огромной сцене.
 
-В этом проекте префаб этажа — не один стул, а **весь этаж**: стены, пол, мебель, которые относятся к Floor1 / Floor2 / Basement / Archive.
+В этом проекте префаб этажа — не один стул, а **весь этаж**: стены, пол, мебель, которые относятся к Floor1 / Floor2 / Basement / Archive / ToiletKitchen.
 
 Файлы:
 
@@ -32,6 +32,7 @@ Assets/Maps/Hospital/Prefabs/Floor1.prefab
 Assets/Maps/Hospital/Prefabs/Floor2.prefab
 Assets/Maps/Hospital/Prefabs/Basement.prefab
 Assets/Maps/Hospital/Prefabs/Archive.prefab
+Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab
 ```
 
 В клей-сцене под объектами `Hospital/Floors/Floor1` (и остальными) стоят **экземпляры** этих префабов. Поэтому правка `Floor1.prefab` видна и в секции Floor1, и в HospitalMap — **если** вы не «распаковали» (Unpack) экземпляр и не превратили его в обычные объекты.
@@ -62,15 +63,17 @@ Assets/Maps/Hospital/Prefabs/Archive.prefab
 Hospital
   Lighting/
   Floors/
-    Floor1/      экземпляр Prefabs/Floor1.prefab
-    Floor2/      экземпляр Prefabs/Floor2.prefab
-    Basement/    экземпляр Prefabs/Basement.prefab
-                 сдвиг родителя (−604.82, −3.73, −1572.83)
-  Archive/       экземпляр Prefabs/Archive.prefab
-                 сдвиг родителя (−610.38, −1.97, −1580.01)
+    Floor1/           экземпляр Prefabs/Floor1.prefab
+    Floor2/           экземпляр Prefabs/Floor2.prefab
+    Basement/         экземпляр Prefabs/Basement.prefab
+                      сдвиг родителя (−604.82, −3.73, −1572.83)
+    ToiletKitchen/    экземпляр Prefabs/ToiletKitchen.prefab
+                      сдвиг родителя (0, 0, 0) — уже в мировых координатах больницы
+  Archive/            экземпляр Prefabs/Archive.prefab
+                      сдвиг родителя (−610.38, −1.97, −1580.01)
 ```
 
-Эти четыре части **уже вклеены**. Не грузите их аддитивно второй раз — появятся двойники стен.
+Эти пять частей **уже вклеены**. Не грузите их аддитивно второй раз — появятся двойники стен.
 
 Не кладите работу по карте в:
 
@@ -87,6 +90,7 @@ Hospital
 | `Floor2.unity` | `Prefabs/Floor2.prefab` | да |
 | `Basement.unity` | `Prefabs/Basement.prefab` | да |
 | `Archive.unity` | `Prefabs/Archive.prefab` | да |
+| `ToiletKitchen.unity` | `Prefabs/ToiletKitchen.prefab` | да |
 | `Section_Template.unity` | нет (пустой корень `SectionRoot` + `_README`) | нет, это шаблон |
 
 Секция маленькая: один этаж. Два человека могут править Floor1 и Basement **в разных файлах** и почти не сталкиваться в git.
@@ -95,9 +99,9 @@ Hospital
 
 `Assets/Maps/Hospital/HospitalSectionCatalog.asset`
 
-Там для каждой строки: `id`, `owner`, путь к сцене, путь к префабу, флаги `alreadyInGlueScene` и `loadAdditivelyOnGlue`, сдвиг `glueParentOffset`. Сейчас у Floor1–Archive `owner: unassigned`. Когда берёте этаж — впишите ник.
+Там для каждой строки: `id`, `owner`, путь к сцене, путь к префабу, флаги `alreadyInGlueScene` и `loadAdditivelyOnGlue`, сдвиг `glueParentOffset`. Сейчас у Floor1–Archive и ToiletKitchen `owner: unassigned`. Когда берёте этаж — впишите ник.
 
-**Аддитивно** (поверх клей-сцены) грузятся только **новые** крылья, у которых `loadAdditivelyOnGlue = true` и `alreadyInGlueScene = false`. Для Floor1–Archive меню «Load Extra Sections Additive» ничего не добавляет.
+**Аддитивно** (поверх клей-сцены) грузятся только **новые** крылья, у которых `loadAdditivelyOnGlue = true` и `alreadyInGlueScene = false`. Для Floor1–Archive и ToiletKitchen меню «Load Extra Sections Additive» ничего не добавляет.
 
 ---
 
@@ -107,9 +111,11 @@ Hospital
 
 | Файл | Откуда снимок |
 |------|----------------|
-| `Assets/Maps/Hospital/Source_Floors12.unity` | этажи 1–2 (ветка `sozdal-bolnitsy-pervie-2-etaja`, сцена `больница.unity`) |
+| `Assets/Maps/Hospital/Source_Floors12.unity` | этажи 1–2 (ветка `sozdal-bolnitsy-pervie-2-etaja`, сцена `больница.unity` на момент PR #1) |
+| `Assets/Maps/Hospital/Source_Floors12_Later.unity` | та же `больница.unity` с ветки `tualet-i-kuhnya` (правки после PR #1: стены/окна) |
 | `Assets/Maps/Hospital/Source_Basement.unity` | подвал (ветка `Basement`, сцена Show_Assets) |
 | `Assets/Maps/Hospital/Source_Archive.unity` | архив (распаковка `SampleScene_map_transfer`, меши в `Assets/Mesh/`) |
+| `Assets/Maps/Hospital/Source_ToiletKitchen.unity` | туалет и кухня (ветка `tualet-i-kuhnya`, сцена `туалет кухня.unity`) |
 
 Как с ними жить:
 
@@ -212,7 +218,7 @@ Hospital
 | Пункт | Когда нажимать | Что происходит |
 |-------|----------------|----------------|
 | **Open Glue Scene (HospitalMap)** | Посмотреть всю больницу | Закрывает текущие сцены (спросит Save) и открывает только клей |
-| **Open Section → Floor1 / Floor2 / Basement / Archive** | Работать над одним этажом | Открывает только `Sections/<Id>.unity`. Если файла нет — сначала пытается Rebuild из префаба |
+| **Open Section → Floor1 / Floor2 / Basement / Archive / ToiletKitchen** | Работать над одним этажом | Открывает только `Sections/<Id>.unity`. Если файла нет — сначала пытается Rebuild из префаба |
 | **Load Extra Sections Additive** | Проверить **новое** крыло на фоне больницы | Открывает клей, затем аддитивно все строки каталога с `loadAdditivelyOnGlue` и **без** `alreadyInGlueScene` |
 | **Create Section From Template** | Создать новое крыло | Диалог Save, копия шаблона, новая строка каталога, открывает новую сцену. Клей не меняет |
 | **Rebuild Owner Scenes From Prefabs** | Секции разъехались с префабами | Пересоздаёт `Sections/*.unity` из `.prefab` + `glueParentOffset`. Пишет лог, что HospitalMap не менялся. Пропускает секции без файла префаба |
@@ -248,8 +254,10 @@ SceneManager.LoadScene("Assets/Maps/Hospital/Sections/Garden.unity", LoadSceneMo
 
 - `Assets/Maps/Hospital/HospitalMap.unity`
 - `Assets/Maps/Hospital/Source_Floors12.unity`
+- `Assets/Maps/Hospital/Source_Floors12_Later.unity`
 - `Assets/Maps/Hospital/Source_Basement.unity`
 - `Assets/Maps/Hospital/Source_Archive.unity`
+- `Assets/Maps/Hospital/Source_ToiletKitchen.unity`
 
 Остальные `*.unity` и `*.prefab` — `UnityYAMLMerge`. Один раз на Linux-ПК:
 
@@ -267,6 +275,8 @@ git config merge.unityyamlmerge.driver "'/home/algoapi/Unity/Hub/Editor/6000.4.7
 ## Откуда взялась карта (уже собрано)
 
 - Этажи 1–2: `больница.unity` → `Source_Floors12.unity`. Дамп в SampleScene откатили.
+- Поздние стены на этажах: `tualet-i-kuhnya` → `Source_Floors12_Later.unity` (не дублировать геометрию PR #1).
+- Туалет и кухня: `туалет кухня.unity` → `Source_ToiletKitchen.unity` → `Prefabs/ToiletKitchen.prefab` (без копий Floor1/Floor2).
 - Подвал: `Source_Basement.unity`.
 - Архив: `Source_Archive.unity` + `Assets/Mesh/`. SampleScene из архива в проект не копировать.
-- Материалы на URP Lit (палитры VNB; `Map1stFloor.fbx` → `Map1stFloor.mat` / `MapFrame.mat`).
+- Материалы на URP Lit (палитры VNB; `Map1stFloor.fbx` → `Map1stFloor.mat` / `MapFrame.mat`; новые плитки `T_Tile*` и `FridgeRusty` уже Lit).

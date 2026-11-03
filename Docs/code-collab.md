@@ -12,7 +12,7 @@
 |------|-------------|------------|
 | Карта (мебель, стены этажа) | `Assets/Maps/Hospital/Prefabs/` и `Sections/<Id>.unity` | Владелец этажа |
 | Клей всей больницы | `Assets/Maps/Hospital/HospitalMap.unity` | Почти никто: смотреть целиком, не расставлять стулья |
-| Снимки «как привезли» | `Source_Floors12.unity`, `Source_Basement.unity`, `Source_Archive.unity` | Не рабочий стол; не править каждый день |
+| Снимки «как привезли» | `Source_Floors12.unity`, `Source_Floors12_Later.unity`, `Source_Basement.unity`, `Source_Archive.unity`, `Source_ToiletKitchen.unity` | Не рабочий стол; не править каждый день |
 | Геймплей | `Assets/Code/Gameplay/` | Игрок, ИИ, UI |
 | Логика секций | `Assets/Code/Map/` | Каталог и загрузчик |
 | Меню редактора | `Assets/Code/Map/Editor/` | **Deadlock → Hospital Map** |
@@ -30,10 +30,10 @@
 
 ## Как нескольким людям не мешать друг другу
 
-1. Один владелец — одна пара префаб + `Sections/<Id>.unity`. Floor1–Archive уже в клее (`alreadyInGlueScene`): **не** грузить их аддитивно поверх HospitalMap.
+1. Один владелец — одна пара префаб + `Sections/<Id>.unity`. Floor1–Archive и ToiletKitchen уже в клее (`alreadyInGlueScene`): **не** грузить их аддитивно поверх HospitalMap.
 2. Новое крыло: Create Section From Template (`loadAdditivelyOnGlue`). Клей-YAML не трогать.
 3. Код только в `Assets/Code/**`. PR с геймплеем и PR со стулом на Floor1 — разные.
-4. `HospitalMap.unity` и `Source_*.unity`: `merge=ours` (первый родитель, без склейки YAML). Остальные сцены и префабы — UnityYAMLMerge.
+4. `HospitalMap.unity` и `Source_*.unity` (включая `Source_ToiletKitchen` и `Source_Floors12_Later`): `merge=ours` (первый родитель, без склейки YAML). Остальные сцены и префабы — UnityYAMLMerge.
 
 Драйвер на этой Linux-машине:
 

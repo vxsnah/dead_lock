@@ -175,5 +175,7 @@ LightingData.asset     binary
 #   git config merge.unityyamlmerge.driver "'<Editor>/Data/Tools/UnityYAMLMerge' merge -p %O %A %B %L %P"
 Assets/Maps/Hospital/HospitalMap.unity          merge=ours
 Assets/Maps/Hospital/Source_Floors12.unity      merge=ours
+Assets/Maps/Hospital/Source_Floors12_Later.unity merge=ours
 Assets/Maps/Hospital/Source_Basement.unity      merge=ours
 Assets/Maps/Hospital/Source_Archive.unity       merge=ours
+Assets/Maps/Hospital/Source_ToiletKitchen.unity merge=ours
