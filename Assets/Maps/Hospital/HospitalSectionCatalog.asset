@@ -34,7 +34,7 @@ MonoBehaviour:
     sectionScenePath: Assets/Maps/Hospital/Sections/Basement.unity
     prefabPath: Assets/Maps/Hospital/Prefabs/Basement.prefab
     alreadyInGlueScene: 1
-    glueParentOffset: {x: -604.8175, y: -3.7320926, z: -1572.826}
+    glueParentOffset: {x: -604.8175, y: -6.1, z: -1572.826}
     loadAdditivelyOnGlue: 0
   - id: Archive
     owner: unassigned

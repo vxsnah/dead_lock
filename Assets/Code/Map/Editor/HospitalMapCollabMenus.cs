@@ -146,7 +146,7 @@ namespace Deadlock.Map.Editor
             {
                 Entry("Floor1", "Assets/Maps/Hospital/Prefabs/Floor1.prefab", Vector3.zero, true),
                 Entry("Floor2", "Assets/Maps/Hospital/Prefabs/Floor2.prefab", Vector3.zero, true),
-                Entry("Basement", "Assets/Maps/Hospital/Prefabs/Basement.prefab", new Vector3(-604.8175f, -3.7320926f, -1572.826f), true),
+                Entry("Basement", "Assets/Maps/Hospital/Prefabs/Basement.prefab", new Vector3(-604.8175f, -6.1f, -1572.826f), true),
                 Entry("Archive", "Assets/Maps/Hospital/Prefabs/Archive.prefab", new Vector3(-610.3804f, -1.9690378f, -1580.0068f), true),
                 Entry("ToiletKitchen", "Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab", Vector3.zero, true),
             };
