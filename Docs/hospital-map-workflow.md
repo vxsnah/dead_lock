@@ -66,7 +66,7 @@ Hospital
     Floor1/           экземпляр Prefabs/Floor1.prefab
     Floor2/           экземпляр Prefabs/Floor2.prefab
     Basement/         экземпляр Prefabs/Basement.prefab
-                      сдвиг родителя (−604.82, −3.73, −1572.83)
+                      сдвиг родителя (−604.82, −6.1, −1572.83)
     ToiletKitchen/    экземпляр Prefabs/ToiletKitchen.prefab
                       сдвиг родителя (0, 0, 0) — уже в мировых координатах больницы
   Archive/            экземпляр Prefabs/Archive.prefab
