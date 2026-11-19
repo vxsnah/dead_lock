@@ -15,19 +15,12 @@ MonoBehaviour:
   glueScenePath: Assets/Maps/Hospital/HospitalMap.unity
   templateScenePath: Assets/Maps/Hospital/Sections/Section_Template.unity
   sections:
-  - id: Floor1
+  - id: Floors12_Integrated
     owner: unassigned
-    sectionScenePath: Assets/Maps/Hospital/Sections/Floor1.unity
-    prefabPath: Assets/Maps/Hospital/Prefabs/Floor1.prefab
+    sectionScenePath: Assets/Maps/Hospital/Sections/Floors12_Integrated.unity
+    prefabPath: Assets/Maps/Hospital/Prefabs/Floors12_Integrated.prefab
     alreadyInGlueScene: 1
-    glueParentOffset: {x: 0, y: 0, z: 0}
-    loadAdditivelyOnGlue: 0
-  - id: Floor2
-    owner: unassigned
-    sectionScenePath: Assets/Maps/Hospital/Sections/Floor2.unity
-    prefabPath: Assets/Maps/Hospital/Prefabs/Floor2.prefab
-    alreadyInGlueScene: 1
-    glueParentOffset: {x: 0, y: 0, z: 0}
+    glueParentOffset: {x: -616.47, y: 0, z: -1590.13}
     loadAdditivelyOnGlue: 0
   - id: Basement
     owner: unassigned
@@ -42,11 +35,4 @@ MonoBehaviour:
     prefabPath: Assets/Maps/Hospital/Prefabs/Archive.prefab
     alreadyInGlueScene: 1
     glueParentOffset: {x: -610.3804, y: -1.9690378, z: -1580.0068}
-    loadAdditivelyOnGlue: 0
-  - id: ToiletKitchen
-    owner: unassigned
-    sectionScenePath: Assets/Maps/Hospital/Sections/ToiletKitchen.unity
-    prefabPath: Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab
-    alreadyInGlueScene: 1
-    glueParentOffset: {x: 0, y: 0, z: 0}
     loadAdditivelyOnGlue: 0

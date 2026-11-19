@@ -63,20 +63,22 @@ git config merge.unityyamlmerge.driver "'/home/algoapi/Unity/Hub/Editor/6000.4.7
 
 В `Packages/manifest.json` с **OpenUPM**:
 
-- `com.ivanmurzak.unity.mcp` **1.5.0**
-- дополнительно **2.0.2**: `animation`, `inputsystem`, `navigation`, `probuilder`
+- `com.ivanmurzak.unity.mcp` **1.13.0**
+- дополнительно **2.1.1**: `animation`, `inputsystem`, `navigation`, `probuilder`
 
 Scoped registry:
 
 - URL: `https://package.openupm.com`
 - области: `com.ivanmurzak`, `extensions.unity`
 
-После clone откройте проект в Unity и дождитесь Resolve. Первый раз нужен интернет до OpenUPM.
+После clone выполните `git lfs pull`, откройте проект в Unity и дождитесь Resolve. Первый раз нужен интернет до OpenUPM. Закрывайте Unity перед переключением веток: при изменении ассетов или пакетов редактору может потребоваться повторный импорт. Для частого переключения используйте отдельные Git worktree с собственными папками Library.
+
+DLL и `.meta` в `Assets/Plugins/NuGet/` вместе с `.nuget-installed.json` хранятся в репозитории: они соответствуют установленной версии Unity-MCP и флагам в Project Settings. Без них чистая копия может попытаться компилировать MCP до восстановления зависимостей и предложить Safe Mode. При обновлении MCP обновляйте этот набор вместе с пакетом и проверяйте чистое открытие проекта. Другие локальные файлы `Assets/Plugins/` остаются исключёнными из Git.
 
 **Не коммитьте:**
 
 - `.cursor/mcp.json` (порт, путь к бинарнику, authorization);
-- dll в `Assets/Plugins/`;
+- локальные плагины вне `Assets/Plugins/NuGet/`;
 - любые ключи.
 
 Unity берёт пакеты из манифеста. Cursor на каждой машине читает **свой** `.cursor/mcp.json`.

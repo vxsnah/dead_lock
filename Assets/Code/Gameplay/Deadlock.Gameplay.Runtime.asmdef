@@ -2,7 +2,8 @@
     "name": "Deadlock.Gameplay.Runtime",
     "rootNamespace": "Deadlock.Gameplay",
     "references": [
-        "Deadlock.Map.Runtime"
+        "Deadlock.Map.Runtime",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -17,20 +17,14 @@ namespace Deadlock.Map.Editor
             OpenSingle(HospitalSectionCatalog.GlueScenePath);
         }
 
-        [MenuItem(Menu + "Open Section/Floor1", false, 20)]
-        public static void OpenFloor1() => OpenSectionById("Floor1");
-
-        [MenuItem(Menu + "Open Section/Floor2", false, 21)]
-        public static void OpenFloor2() => OpenSectionById("Floor2");
+        [MenuItem(Menu + "Open Section/Floors12 Integrated", false, 20)]
+        public static void OpenFloors12() => OpenSectionById("Floors12_Integrated");
 
         [MenuItem(Menu + "Open Section/Basement", false, 22)]
         public static void OpenBasement() => OpenSectionById("Basement");
 
         [MenuItem(Menu + "Open Section/Archive", false, 23)]
         public static void OpenArchive() => OpenSectionById("Archive");
-
-        [MenuItem(Menu + "Open Section/ToiletKitchen", false, 24)]
-        public static void OpenToiletKitchen() => OpenSectionById("ToiletKitchen");
 
         [MenuItem(Menu + "Load Extra Sections Additive", false, 40)]
         public static void LoadExtrasAdditive()
@@ -104,6 +98,7 @@ namespace Deadlock.Map.Editor
                 var root = new GameObject(section.id);
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.transform);
                 instance.name = Path.GetFileNameWithoutExtension(section.prefabPath);
+                instance.transform.localPosition = Vector3.zero;
                 root.transform.position = section.glueParentOffset;
                 Directory.CreateDirectory(Path.GetDirectoryName(section.sectionScenePath) ?? HospitalSectionCatalog.SectionsFolder);
                 EditorSceneManager.SaveScene(scene, section.sectionScenePath);
@@ -144,11 +139,9 @@ namespace Deadlock.Map.Editor
         {
             return new[]
             {
-                Entry("Floor1", "Assets/Maps/Hospital/Prefabs/Floor1.prefab", Vector3.zero, true),
-                Entry("Floor2", "Assets/Maps/Hospital/Prefabs/Floor2.prefab", Vector3.zero, true),
+                Entry("Floors12_Integrated", "Assets/Maps/Hospital/Prefabs/Floors12_Integrated.prefab", new Vector3(-616.47f, 0, -1590.13f), true),
                 Entry("Basement", "Assets/Maps/Hospital/Prefabs/Basement.prefab", new Vector3(-604.8175f, -6.1f, -1572.826f), true),
                 Entry("Archive", "Assets/Maps/Hospital/Prefabs/Archive.prefab", new Vector3(-610.3804f, -1.9690378f, -1580.0068f), true),
-                Entry("ToiletKitchen", "Assets/Maps/Hospital/Prefabs/ToiletKitchen.prefab", Vector3.zero, true),
             };
         }
 

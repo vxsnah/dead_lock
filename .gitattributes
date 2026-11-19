@@ -131,6 +131,7 @@ Packages/packages-lock.json linguist-generated
 *.png                   lfs
 *.psd                   lfs
 *.tga                   lfs
+*.TGA                   lfs
 *.tif                   lfs
 *.tiff                  lfs
 *.webp                  lfs

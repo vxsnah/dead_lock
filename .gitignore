@@ -109,8 +109,9 @@ InitTestScene*.unity*
 # Local leftovers — keep on disk, never push (hospital map lives in Assets/Maps/)
 .cursor/
 .vscode/
-/Assets/Plugins/
-/Assets/Plugins.meta
+/Assets/Plugins/*
+!/Assets/Plugins/NuGet/
+!/Assets/Plugins/NuGet.meta
 /SampleScene_map_transfer/
 /SampleScene_map_transfer.zip
 /Dead_lock_ключ_от_выхода.md
