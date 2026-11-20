@@ -425,6 +425,7 @@ GameObject:
   - component: {fileID: 625179231}
   - component: {fileID: 625179233}
   - component: {fileID: 625179232}
+  - component: {fileID: 625179234}
   m_Layer: 0
   m_Name: Flashlight
   m_TagString: Untagged
@@ -524,6 +525,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &625179234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 625179230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &785864564
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -704,13 +734,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1866684759}
     m_Modifications:
+    - target: {fileID: 3439779169043712563, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.13
+      objectReference: {fileID: 0}
     - target: {fileID: 4757656884374954373, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
       propertyPath: m_Name
       value: TowerRoof
       objectReference: {fileID: 0}
     - target: {fileID: 8642412782181566364, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -607.0964
+      value: -606.2
       objectReference: {fileID: 0}
     - target: {fileID: 8642412782181566364, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -718,7 +752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8642412782181566364, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1594.3612
+      value: -1590.5
       objectReference: {fileID: 0}
     - target: {fileID: 8642412782181566364, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -749,7 +783,11 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4365401814864126229, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
+    - {fileID: 328274285141633825, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
+    - {fileID: 1946509525895843706, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
+    - {fileID: 5286005033192372088, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18727f53ebbe75e6d9ad253a720dccdc, type: 3}
