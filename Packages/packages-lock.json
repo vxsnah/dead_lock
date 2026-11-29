@@ -12,21 +12,21 @@
       "url": "https://package.openupm.com"
     },
     "com.ivanmurzak.unity.mcp.animation": {
-      "version": "2.1.1",
+      "version": "2.1.5",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.ivanmurzak.unity.mcp": "1.6.2",
+        "com.ivanmurzak.unity.mcp": "1.14.1",
         "com.unity.modules.animation": "1.0.0"
       },
       "url": "https://package.openupm.com"
     },
     "com.ivanmurzak.unity.mcp.inputsystem": {
-      "version": "2.1.1",
+      "version": "2.1.5",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.ivanmurzak.unity.mcp": "1.6.2",
+        "com.ivanmurzak.unity.mcp": "1.14.1",
         "com.unity.inputsystem": "1.8.2"
       },
       "url": "https://package.openupm.com"
