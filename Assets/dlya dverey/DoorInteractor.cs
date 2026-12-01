@@ -31,8 +31,14 @@ public class DoorInteractor : MonoBehaviour
             System.Enum.TryParse(interactKey.ToString(), true, out Key key) &&
             key != Key.None && Keyboard.current[key].wasPressedThisFrame)
         {
-            if (currentDrawer != null) currentDrawer.Toggle();
-            else currentDoor.Toggle();
+            if (currentDrawer != null)
+            {
+                if (!currentDrawer.isLocked || currentDrawer.IsOpen) currentDrawer.Toggle();
+            }
+            else if (!currentDoor.isLocked || currentDoor.IsOpen)
+            {
+                currentDoor.Toggle();
+            }
         }
     }
 
