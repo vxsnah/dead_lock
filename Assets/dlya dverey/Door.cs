@@ -30,8 +30,9 @@ public class Door : MonoBehaviour
 
     private void Update()
     {
+        float interpolation = Mathf.Max(0f, speed) * Time.deltaTime;
         transform.localRotation = Quaternion.Slerp(
-            transform.localRotation, targetRotation, Time.deltaTime * speed);
+            transform.localRotation, targetRotation, interpolation);
     }
 
     public void Open(bool force = false)

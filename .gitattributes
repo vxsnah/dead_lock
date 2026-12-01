@@ -171,6 +171,13 @@ Packages/packages-lock.json linguist-generated
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
 
+# These TerrainData assets are Unity binary serialized files, not YAML.
+# Normalizing CRLF bytes corrupts their heightmaps and other binary data.
+"Assets/New Terrain 1.asset" -text -diff -merge !eol
+"RESTORED/New Terrain 1.asset" -text -diff -merge !eol
+Assets/Flooded_Grounds/Scenes/Scene_A_Terrain.asset -text -diff -merge !eol
+"Assets/NatureStarterKit2/Scene/New Terrain.asset" -text -diff -merge !eol
+
 # Hospital glue + authoring snapshots: do not three-way-merge. Owners edit
 # Prefabs/ and Sections/*.unity. Configure UnityYAMLMerge for other YAML:
 #   git config merge.unityyamlmerge.driver "'<Editor>/Data/Tools/UnityYAMLMerge' merge -p %O %A %B %L %P"
