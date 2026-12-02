@@ -459,6 +459,8 @@ MonoBehaviour:
   bobBlendSpeed: 6
   mouseSensitivity: 0.1
   cameraTransform: {fileID: 1856996264}
+  backgroundMusic: {fileID: 8300000, guid: 3232e4e13a8e4f34aa558ded7ab752ac, type: 3}
+  musicVolume: 0.35
 --- !u!143 &588495625
 CharacterController:
   m_ObjectHideFlags: 0
@@ -695,6 +697,7 @@ MonoBehaviour:
   invertSwing: 0
   autoAlignModel: 1
   modelYawOffset: 0
+  faceLightLevel: 0.85
 --- !u!114 &605251275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -710,8 +713,8 @@ MonoBehaviour:
   player: {fileID: 588495629}
   eyes: {fileID: 1832588576}
   walkSpeed: 1.8
-  runSpeed: 2.5
-  sightRange: 18
+  runSpeed: 2.8
+  sightRange: 12
   fieldOfView: 120
   hearRange: 4
   sightMask:
@@ -723,6 +726,11 @@ MonoBehaviour:
   onCatchPlayer:
     m_PersistentCalls:
       m_Calls: []
+  jumpscareClip: {fileID: 8300000, guid: daced57ba7dd5484995ba4e27d94b0d1, type: 3}
+  jumpscareVolume: 0.8
+  defeatClips:
+  - {fileID: 8300000, guid: 71da430ec40258048815c10f54d6aea0, type: 3}
+  defeatVolume: 0.45
   patrolPoints: []
   wanderMode: 1
   wanderRadius: 12
@@ -802,6 +810,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1922598c1b792ef4abd4efe7bc46434a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flashlight
+  switchOn: {fileID: 0}
+  switchOff: {fileID: 0}
+  clickVolume: 0.65
 --- !u!108 &625179233
 Light:
   m_ObjectHideFlags: 0
