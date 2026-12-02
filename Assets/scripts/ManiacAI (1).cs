@@ -39,6 +39,15 @@ public class ManiacAI : MonoBehaviour
     public float catchDistance = 1.3f;
     public UnityEvent onCatchPlayer;
 
+    [Header("Звук скримера")]
+    [SerializeField, InspectorName("Аудиоклип")] private AudioClip jumpscareClip;
+    [SerializeField, Range(0f, 1f), InspectorName("Громкость")] private float jumpscareVolume = 0.8f;
+
+    [Header("Звуки экрана проигрыша")]
+    [Tooltip("Клипы играют по очереди, затем список повторяется.")]
+    [SerializeField, InspectorName("Фоновые звуки")] private AudioClip[] defeatClips;
+    [SerializeField, Range(0f, 1f), InspectorName("Громкость фона")] private float defeatVolume = 0.45f;
+
     [Header("Патруль")]
     [Tooltip("Если пусто — маньяк бродит случайно вокруг стартовой точки")]
     public Transform[] patrolPoints;
@@ -99,12 +108,18 @@ public class ManiacAI : MonoBehaviour
 
         bool seen = player != null && CanSeePlayer();
 
+        SearchLook = 0f;
         switch (CurrentState)
         {
             case State.Patrol: UpdatePatrol(seen); break;
             case State.Chase:  UpdateChase(seen);  break;
             case State.Search: UpdateSearch(seen); break;
         }
+
+        float targetChase = CurrentState == State.Chase ? 1f : 0f;
+        chaseProgress = Mathf.MoveTowards(chaseProgress, targetChase, Time.deltaTime / 0.65f);
+        if (CurrentState == State.Chase)
+            Agent.speed = Mathf.Lerp(walkSpeed, runSpeed, ChaseWeight);
 
         if (openDoors) HandleDoors();
 
@@ -114,11 +129,115 @@ public class ManiacAI : MonoBehaviour
             caught = true;
             Agent.isStopped = true;
             Agent.velocity = Vector3.zero;
-            onCatchPlayer?.Invoke();
+            var movement = player.GetComponent<PlayerMovement>();
+            if (movement != null) movement.enabled = false;
+
+            if (jumpscareClip != null)
+            {
+                var sound = gameObject.AddComponent<AudioSource>();
+                sound.playOnAwake = false;
+                sound.spatialBlend = 0f;
+                sound.volume = jumpscareVolume;
+                sound.clip = jumpscareClip;
+                sound.PlayDelayed(0.10f); // Рывок начинается через 0,10 с после поимки.
+            }
+
+            var pose = GetComponent<ManiacRunAnimator>();
+            var view = player.GetComponentInChildren<Camera>();
+            if (pose != null && pose.isActiveAndEnabled && view != null)
+                pose.BeginCatch(view, FinishCatch);
+            else
+                FinishCatch();
         }
     }
 
     // ───────────── Состояния ─────────────
+
+    private bool showCaughtScreen;
+    private Font defeatFont;
+    private GUIStyle defeatTitle;
+    private GUIStyle retryStyle;
+
+    private void FinishCatch()
+    {
+        onCatchPlayer?.Invoke();
+        if (onCatchPlayer != null && onCatchPlayer.GetPersistentEventCount() > 0) return;
+        showCaughtScreen = true;
+        var view = player != null ? player.GetComponentInChildren<Camera>() : null;
+        if (view != null)
+        {
+            view.cullingMask = 0;
+            view.clearFlags = CameraClearFlags.SolidColor;
+            view.backgroundColor = Color.black;
+        }
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        defeatFont = Font.CreateDynamicFontFromOSFont(new[] { "Impact", "Arial Black", "Arial" }, 80);
+        if (defeatClips != null && Array.Exists(defeatClips, clip => clip != null))
+            StartCoroutine(PlayDefeatAmbience());
+    }
+
+    private System.Collections.IEnumerator PlayDefeatAmbience()
+    {
+        var source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 0f;
+        source.volume = defeatVolume;
+        while (showCaughtScreen)
+        {
+            foreach (var clip in defeatClips)
+            {
+                if (clip == null) continue;
+                source.clip = clip;
+                source.Play();
+                do { yield return null; } while (source.isPlaying && showCaughtScreen);
+                if (!showCaughtScreen) yield break;
+            }
+            yield return null;
+        }
+    }
+
+    private void OnGUI()
+    {
+        if (!showCaughtScreen) return;
+        GUI.depth = -100;
+        float width = Screen.width;
+        float height = Screen.height;
+        Color previousColor = GUI.color;
+        GUI.color = Color.black;
+        GUI.DrawTexture(new Rect(0, 0, width, height), Texture2D.whiteTexture, ScaleMode.StretchToFill, false);
+        GUI.color = previousColor;
+        if (defeatTitle == null)
+        {
+            defeatTitle = new GUIStyle(GUI.skin.label) {
+                font = defeatFont, alignment = TextAnchor.MiddleCenter, padding = new RectOffset()
+            };
+            retryStyle = new GUIStyle(GUI.skin.button) { alignment = TextAnchor.MiddleCenter };
+        }
+
+        int size = Mathf.Max(1, Mathf.RoundToInt(Mathf.Min(height * 0.13f, width * 0.105f)));
+        defeatTitle.fontSize = size;
+        var titleRect = new Rect(0, (height - size * 2f) * 0.5f, width, size * 2f);
+        const string message = "ОН НАШЕЛ ТЕБЯ";
+        var shadow = titleRect;
+        shadow.position += new Vector2(size * 0.026f, size * 0.035f);
+        defeatTitle.normal.textColor = new Color32(84, 12, 17, 255);
+        GUI.Label(shadow, message, defeatTitle);
+        defeatTitle.normal.textColor = new Color32(221, 213, 203, 255);
+        GUI.Label(titleRect, message, defeatTitle);
+
+        float buttonHeight = Mathf.Clamp(height * 0.06f, 30f, 72f);
+        float buttonWidth = Mathf.Min(width * 0.9f, buttonHeight * 5.2f);
+        retryStyle.fontSize = Mathf.RoundToInt(buttonHeight * 0.39f);
+        var button = new Rect((width - buttonWidth) * 0.5f, height * 0.80f - buttonHeight * 0.5f,
+                              buttonWidth, buttonHeight);
+        if (GUI.Button(button, "Попробовать снова", retryStyle))
+        {
+            showCaughtScreen = false;
+            Cursor.visible = false;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.path);
+        }
+    }
 
     private void UpdatePatrol(bool seen)
     {
@@ -139,12 +258,15 @@ public class ManiacAI : MonoBehaviour
         lastKnownPos = player.position;
         waiting = false;
         Agent.isStopped = doorTimer > 0f;
-        Agent.speed = runSpeed;
+
     }
+
+    private float chaseProgress;
+    public float ChaseWeight => Mathf.SmoothStep(0f, 1f, chaseProgress);
 
     private void UpdateChase(bool seen)
     {
-        Agent.speed = runSpeed;
+
 
         if (seen)
         {
@@ -166,6 +288,16 @@ public class ManiacAI : MonoBehaviour
         if (doorTimer <= 0f) SetDestinationSafe(seen ? player.position : lastKnownPos);
     }
 
+    public float SearchLook { get; private set; }
+
+    private static float ScanYaw(float time)
+    {
+        float t = Mathf.Repeat(Mathf.Max(0f, time), 5.2f);
+        return 58f * Mathf.SmoothStep(0f, 1f, t / 0.95f)
+             - 123f * Mathf.SmoothStep(0f, 1f, (t - 1.65f) / 1.55f)
+             + 65f * Mathf.SmoothStep(0f, 1f, (t - 4.1f) / 1.1f);
+    }
+
     private void UpdateSearch(bool seen)
     {
         if (seen) { StartChase(); return; }
@@ -175,7 +307,11 @@ public class ManiacAI : MonoBehaviour
         // Пришли на место — осматриваемся
         if (!waiting) { waiting = true; stateTimer = searchTime; }
         stateTimer -= Time.deltaTime;
-        transform.Rotate(0f, 70f * Time.deltaTime, 0f);
+        float elapsed = searchTime - stateTimer;
+        float bodyYaw = ScanYaw(elapsed - 0.30f);
+        float previousYaw = ScanYaw(elapsed - Time.deltaTime - 0.30f);
+        transform.Rotate(0f, bodyYaw - previousYaw, 0f);
+        SearchLook = Mathf.Clamp(ScanYaw(elapsed) - bodyYaw, -38f, 38f);
 
         if (stateTimer <= 0f)
         {

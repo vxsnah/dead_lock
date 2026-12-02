@@ -33,6 +33,11 @@ public class PlayerMovement : MonoBehaviour
     public float mouseSensitivity = 0.1f;
     public Transform cameraTransform;
 
+    [Header("Фоновая музыка")]
+    [SerializeField, InspectorName("Трек")] private AudioClip backgroundMusic;
+    [SerializeField, Range(0f, 1f), InspectorName("Громкость")] private float musicVolume = 0.35f;
+    private AudioSource musicSource;
+
     CharacterController controller;
     Vector3 velocity;
     float xRotation;
@@ -53,6 +58,27 @@ public class PlayerMovement : MonoBehaviour
     float bobBlend;
     float bobFrequency;
     float bobAmplitude;
+
+    private void OnEnable()
+    {
+        if (backgroundMusic == null) return;
+        if (musicSource == null)
+        {
+            musicSource = gameObject.AddComponent<AudioSource>();
+            musicSource.playOnAwake = false;
+            musicSource.loop = true;
+            musicSource.spatialBlend = 0f;
+        }
+
+        musicSource.clip = backgroundMusic;
+        musicSource.volume = musicVolume;
+        musicSource.Play();
+    }
+
+    private void OnDisable()
+    {
+        if (musicSource != null) musicSource.Stop();
+    }
 
     void Start()
     {
