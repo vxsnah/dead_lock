@@ -19,51 +19,29 @@ public class BathTub : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         //............blood.........//
 
-        if(Blood == true)
+        if (BloodObj != null)
         {
-            BloodObj.SetActive(true);
-        }
-        else
-        {
-            BloodObj.SetActive(false);
+            BloodObj.SetActive(Blood);
         }
 
         //.........dead body.................//
 
-        if (DeadBody_1 == true)
+        if (Body_1 != null)
         {
-            Body_1.SetActive(true);
-        }
-        else
-        {
-            Body_1.SetActive(false);
+            Body_1.SetActive(DeadBody_1);
         }
 
-
-        if (DeadBody_2 == true)
+        if (Body_2 != null)
         {
-            Body_2.SetActive(true);
-        }
-        else
-        {
-            Body_2.SetActive(false);
+            Body_2.SetActive(DeadBody_2);
         }
 
-
-
-        if (DeadBody_3 == true)
+        if (Body_3 != null)
         {
-            Body_3.SetActive(true);
+            Body_3.SetActive(DeadBody_3);
         }
-        else
-        {
-            Body_3.SetActive(false);
-        }
-
-
     }
 }
 }
