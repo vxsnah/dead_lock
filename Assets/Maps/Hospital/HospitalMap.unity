@@ -168,11 +168,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &274609206 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8601886773751821610, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
-  m_PrefabInstance: {fileID: 413923507}
-  m_PrefabAsset: {fileID: 0}
 --- !u!154 &285323294 stripped
 TerrainCollider:
   m_CorrespondingSourceObject: {fileID: 2805452597203622129, guid: 17424ce8228b71048a5f6e22037e9e8f, type: 3}
@@ -192,7 +187,7 @@ PrefabInstance:
       objectReference: {fileID: 1672101704}
     - target: {fileID: 4572269287327925843, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       propertyPath: m_VersionIndex
-      value: 94
+      value: 103
       objectReference: {fileID: 0}
     - target: {fileID: 8581670356918947516, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
       propertyPath: m_Mesh
@@ -314,7 +309,7 @@ MonoBehaviour:
   excludeAgentsAndPlayer: 1
   extraExcluded: []
   boundsPadding: 10
-  boundsRoot: {fileID: 274609206}
+  boundsRoot: {fileID: 8601886773879000473}
   additionalBounds:
   - {fileID: 285323294}
   bakeOnAwake: 1
@@ -1209,6 +1204,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8792702522252509967, guid: 0ce92bbc6f74c1c4e9aca5b75423270d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.948
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1363,6 +1362,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 215fc646671f3d6c2aecf9250b76289d, type: 3}
+--- !u!4 &8601886773879000473 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8601886773751821610, guid: beef3bcde1610f04aa96275436147bb9, type: 3}
+  m_PrefabInstance: {fileID: 413923507}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
